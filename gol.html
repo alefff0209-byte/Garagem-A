@@ -1,0 +1,542 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<link rel="icon" href="data:,">
+<title>Gol — Todas as Versões | Garagem A</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#061224; --bg2:#081a33; --panel:#0b2142; --panel2:#0e2a52; --line:#1c3d68;
+  --ink:#eaf1fb; --muted:#9db1cc; --muted2:#6f87a8;
+  --yellow:#ffc61a; --yellow2:#ffd94d; --red:#ff6b5e; --green:#3ddc97; --blue:#4da3ff;
+  --radius:18px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Barlow",system-ui,sans-serif;padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));-webkit-font-smoothing:antialiased}
+img{max-width:100%;display:block}
+a{color:var(--yellow)}
+h1,h2,h3,.cond{font-family:"Barlow Condensed","Barlow",sans-serif}
+.wrap{max-width:1120px;margin:0 auto;padding:0 18px}
+/* top strip */
+.topstrip{background:#030a18;border-bottom:1px solid var(--line)}
+.topstrip .wrap{display:flex;align-items:center;gap:12px;padding-top:10px;padding-bottom:10px}
+.logo{display:flex;align-items:center;gap:10px;font-family:"Barlow Condensed";font-weight:800;letter-spacing:.04em;font-size:20px;text-transform:uppercase}
+.logo .a-badge{background:var(--yellow);color:#0a1830;width:34px;height:34px;border-radius:9px;display:grid;place-items:center;font-size:22px;font-weight:800}
+.topstrip span{color:var(--muted);font-size:13px;margin-left:auto;text-align:right}
+/* hero */
+.hero{position:relative;background:linear-gradient(180deg,#0a1f3f 0%,var(--bg) 92%);overflow:hidden}
+.hero-grid{display:grid;grid-template-columns:1fr;gap:28px;align-items:center;padding:34px 0 26px}
+.kicker{color:var(--yellow);font-weight:700;letter-spacing:.22em;text-transform:uppercase;font-size:12.5px}
+.hero h1{font-size:clamp(64px,11vw,118px);line-height:.88;margin:8px 0 6px;font-weight:800;text-transform:uppercase;letter-spacing:.01em}
+.hero h1 em{font-style:normal;color:var(--yellow)}
+.hero .sub{font-size:clamp(19px,3vw,26px);font-family:"Barlow Condensed";font-weight:600;color:#cfe0f5;line-height:1.15;margin:0 0 14px}
+.hero p.lead{color:var(--muted);font-size:16.5px;line-height:1.6;margin:0;max-width:72ch}
+.stats{display:grid;grid-template-columns:repeat(6,1fr);gap:10px;margin:6px 0 30px}
+.stat{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:13px 12px 11px}
+.stat b{display:block;font-family:"Barlow Condensed";font-size:27px;line-height:1;color:#fff}
+.stat b i{font-style:normal;color:var(--yellow)}
+.stat span{font-size:12px;color:var(--muted);line-height:1.3;display:block;margin-top:5px}
+/* nav */
+.nav{position:sticky;top:0;z-index:20;background:rgba(6,18,36,.94);backdrop-filter:blur(8px);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.nav .wrap{display:flex;gap:8px;flex-wrap:wrap;padding-top:10px;padding-bottom:10px}
+.nav .wrap::-webkit-scrollbar{display:none}
+.nav a{flex:0 0 auto;text-decoration:none;color:var(--ink);background:var(--panel);border:1px solid var(--line);padding:9px 14px;border-radius:999px;font-size:14px;font-weight:600;min-height:36px;display:inline-flex;align-items:center}
+.nav a:hover{border-color:var(--yellow);color:var(--yellow)}
+/* sections */
+section{padding:34px 0 6px}
+.sec-head{display:flex;align-items:baseline;gap:14px;margin-bottom:6px;flex-wrap:wrap}
+.sec-head h2{font-size:clamp(30px,5vw,42px);margin:0;text-transform:uppercase;font-weight:700;line-height:1}
+.sec-head h2 em{font-style:normal;color:var(--yellow)}
+.sec-head .no{font-family:"Barlow Condensed";color:var(--muted2);font-size:20px;font-weight:700}
+.sec-intro{color:var(--muted);line-height:1.65;font-size:16px;max-width:78ch;margin:6px 0 18px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:20px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.callout{border-radius:var(--radius);padding:18px 20px;line-height:1.6;font-size:15.5px}
+.callout.yellow{background:linear-gradient(135deg,#3a2f05,#241d03);border:1px solid #6b5710;color:#ffe9a3}
+.callout.red{background:linear-gradient(135deg,#3a130f,#220b09);border:1px solid #6e2a22;color:#ffc9c2}
+.callout.blue{background:var(--panel2);border:1px solid var(--line);color:#cfe0f5}
+.callout b{color:#fff}
+.callout.yellow b{color:var(--yellow2)}
+/* timeline */
+.timeline{position:relative;margin:10px 0 8px;padding-left:26px}
+.timeline:before{content:"";position:absolute;left:8px;top:8px;bottom:8px;width:3px;background:linear-gradient(180deg,var(--yellow),#274a7d);border-radius:3px}
+.tl{position:relative;padding:0 0 20px}
+.tl:before{content:"";position:absolute;left:-24px;top:7px;width:13px;height:13px;border-radius:50%;background:var(--bg);border:3px solid var(--yellow)}
+.tl .year{font-family:"Barlow Condensed";font-weight:800;font-size:24px;color:var(--yellow);line-height:1}
+.tl h3{margin:3px 0 5px;font-size:21px;font-weight:700}
+.tl p{margin:0;color:var(--muted);line-height:1.6;font-size:15.5px;max-width:75ch}
+.tl .tags{margin-top:8px;display:flex;gap:6px;flex-wrap:wrap}
+.tag{font-size:12px;font-weight:700;background:var(--panel2);border:1px solid var(--line);color:#cfe0f5;border-radius:999px;padding:4px 10px}
+.tag.y{background:var(--yellow);color:#0a1830;border-color:var(--yellow)}
+/* tables */
+.table-card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;margin-bottom:14px}
+table{width:100%;border-collapse:collapse;font-size:14.5px}
+thead th{background:#0a1c38;color:var(--yellow);text-align:left;font-family:"Barlow Condensed";font-size:15px;letter-spacing:.05em;text-transform:uppercase;padding:12px 13px;border-bottom:2px solid var(--yellow)}
+tbody td{padding:11px 13px;border-bottom:1px solid #14305a;vertical-align:top;line-height:1.45;color:#dbe7f7}
+tbody tr:last-child td{border-bottom:none}
+tbody tr:hover td{background:rgba(255,198,26,.04)}
+td strong{color:#fff}
+.pill{display:inline-block;font-size:11.5px;font-weight:700;border-radius:999px;padding:2px 9px;white-space:nowrap}
+.pill.ok{background:rgba(61,220,151,.16);color:var(--green)}
+.pill.warn{background:rgba(255,198,26,.16);color:var(--yellow2)}
+.pill.bad{background:rgba(255,107,94,.16);color:var(--red)}
+.pill.info{background:rgba(77,163,255,.16);color:var(--blue)}
+.note{font-size:13px;color:var(--muted);line-height:1.55;margin:8px 2px 0}
+h3.gen{margin:26px 0 10px;font-size:24px;text-transform:uppercase}
+h3.gen span{color:var(--yellow)}
+/* bars */
+.bars{display:grid;gap:13px}
+.bar-row{display:grid;grid-template-columns:210px 1fr 92px;gap:12px;align-items:center}
+.bar-row .lbl{font-size:14.5px;font-weight:600;line-height:1.3}
+.bar-row .lbl small{display:block;color:var(--muted);font-weight:400;font-size:12.5px}
+.bar-track{background:#0a1c38;border:1px solid var(--line);border-radius:9px;height:30px;overflow:hidden}
+.bar-fill{height:100%;background:linear-gradient(90deg,#b98a00,var(--yellow));border-radius:8px}
+.bar-fill.cargo{background:linear-gradient(90deg,#1d5fa8,var(--blue))}
+.bar-val{font-family:"Barlow Condensed";font-size:22px;font-weight:700;text-align:right}
+/* problem cards */
+.prob{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:17px 18px}
+.prob h3{margin:0 0 6px;font-size:19px}
+.prob p{margin:0;color:var(--muted);font-size:14.5px;line-height:1.6}
+.prob .sev{margin-bottom:9px}
+/* verdict */
+.verdict{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.verdict .good{border:1px solid #1e6b4a;background:linear-gradient(160deg,#0b2e21,#0b2142)}
+.verdict .bad{border:1px solid #6e2a22;background:linear-gradient(160deg,#33120e,#0b2142)}
+.verdict h3{margin-top:0;font-size:23px}
+.verdict ul{margin:0;padding-left:19px;line-height:1.75;color:#dbe7f7;font-size:15px}
+.final{background:linear-gradient(135deg,#122c55,#081a33);border:1px solid var(--line);border-radius:22px;padding:26px;text-align:center}
+.final .big{font-family:"Barlow Condensed";font-size:clamp(30px,6vw,46px);font-weight:800;text-transform:uppercase;line-height:1.05;margin:6px 0 10px}
+.final p{color:var(--muted);max-width:62ch;margin:0 auto;line-height:1.65}
+.price{display:inline-block;margin-top:14px;background:var(--yellow);color:#0a1830;font-family:"Barlow Condensed";font-weight:800;font-size:24px;border-radius:12px;padding:8px 18px}
+footer{border-top:1px solid var(--line);margin-top:38px;padding:22px 0 30px;color:var(--muted2);font-size:13.5px;line-height:1.6}
+footer b{color:var(--muted)}
+@media (max-width:860px){
+  .hero-grid{grid-template-columns:1fr;padding-top:24px}
+  .stats{grid-template-columns:repeat(3,1fr)}
+  .grid2,.grid3,.verdict{grid-template-columns:1fr}
+  .bar-row{grid-template-columns:1fr 70px}
+  .bar-track{grid-column:1/-1;order:3}
+  .stack thead{display:none}
+  .stack table,.stack tbody,.stack tr,.stack td{display:block;width:100%}
+  .stack tr{border-bottom:2px solid var(--line);padding:8px 0}
+  .stack td{border-bottom:none;padding:5px 13px}
+  .stack td::before{content:attr(data-label);display:block;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--yellow);font-weight:700;margin-bottom:2px}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div style="background:#0b1e3a;padding:10px 18px;position:sticky;top:0;z-index:100;border-bottom:3px solid #f5c518;"><a href="index.html" style="color:#f5c518;font-family:Barlow,Arial,sans-serif;font-weight:700;text-decoration:none;font-size:15px;">&#8592; GARAGEM A &mdash; todos os carros</a></div>
+
+
+<div class="topstrip"><div class="wrap">
+  <div class="logo"><span class="a-badge">A</span> Garagem&nbsp;A</div>
+  <span>Guia completo · Volkswagen Gol no Brasil</span>
+</div></div>
+
+<header class="hero"><div class="wrap">
+  <div class="hero-grid">
+    <div>
+      <div class="kicker">Volkswagen · Brasil · 1980 — 2022</div>
+      <h1>Gol<br><em>Todas as versões</em></h1>
+      <p class="sub">G1 ao G8 — 42 anos, 8 fases, 27 anos como o carro mais vendido do Brasil e mais de 8,5 milhões de unidades produzidas.</p>
+      <p class="lead">Apresentado à imprensa em <strong style="color:#fff">15 de maio de 1980</strong> para substituir o Fusca, o Gol nasceu com motor 1.3 boxer refrigerado a ar de 47 cv e virou o carro mais produzido, mais vendido e mais exportado da história da indústria brasileira: <strong style="color:#fff">mais de 8,5 milhões de unidades</strong>, mais de 7 milhões vendidas no Brasil e quase 1,6 milhão exportadas para cerca de 70 países. Foi líder de vendas por <strong style="color:#fff">27 anos seguidos, de 1987 a 2013</strong>, e o último Gol saiu da linha de montagem de Taubaté (SP) em <strong style="color:#fff">23 de dezembro de 2022</strong>. Este é o levantamento completo, no padrão Garagem A — todas as gerações, ano a ano, com consumo real e problemas crônicos.</p>
+    </div>
+  </div>
+  <div class="stats">
+    <div class="stat"><b>1980–<i>2022</i></b><span>42 anos de produção no Brasil</span></div>
+    <div class="stat"><b>27 <i>anos</i></b><span>líder de vendas (1987–2013)</span></div>
+    <div class="stat"><b>8,5 <i>mi</i></b><span>unidades produzidas</span></div>
+    <div class="stat"><b>285 <i>L</i></b><span>porta-malas do G2 ao G8, sem mudar</span></div>
+    <div class="stat"><b>1.000</b><span>unidades da Last Edition 2022</span></div>
+    <div class="stat"><b>23/12/<i>2022</i></b><span>o último Gol sai de Taubaté</span></div>
+  </div>
+</div></header>
+
+<nav class="nav"><div class="wrap">
+  <a href="#linha-do-tempo">Linha do tempo</a>
+  <a href="#versoes">Versões e motores</a>
+  <a href="#espaco">Espaço</a>
+  <a href="#consumo">Consumo real</a>
+  <a href="#problemas">Problemas crônicos</a>
+  <a href="#recalls">Recalls</a>
+  <a href="#portas">Contagem de portas</a>
+  <a href="#veredito">Veredito</a>
+</div></nav>
+
+<main class="wrap">
+
+<!-- INTRO -->
+<section>
+  <div class="sec-head"><span class="no">01</span><h2>Por que ele <em>durou tanto</em>?</h2></div>
+  <p class="sec-intro">O Gol foi o carro brasileiro por excelência: projeto nacional (BX), mecânica simples e barata de manter, peças em qualquer esquina e um preço que sempre cabia no bolso de quem precisava de um carro. Ele passou de Fusca moderno a carro popular, de esportivo GTi a primeiro flex do Brasil — e sobreviveu a três plataformas reais e sete reestilizações sem nunca trocar de nome.</p>
+  <div class="grid3">
+    <div class="card"><h3 style="margin:0 0 6px;font-size:20px">27 anos de liderança</h3><p style="margin:0;color:var(--muted);line-height:1.6;font-size:15px">Líder de vendas de 1987 a 2013 — 27 anos seguidos. Só perdeu o posto em 2014, para o Fiat Palio (183.745 emplacamentos). Foi também o primeiro carro produzido no Brasil a passar de 5 milhões de unidades, em fevereiro de 2009, superando o Fusca.</p></div>
+    <div class="card"><h3 style="margin:0 0 6px;font-size:20px">O primeiro flex do Brasil</h3><p style="margin:0;color:var(--muted);line-height:1.6;font-size:15px">Em março de 2003, o Gol Power 1.6 Total Flex foi o primeiro carro flex do Brasil — e da América do Sul. Em 2005, o 1.0 também virou flex, o primeiro 1.0 flex do país.</p></div>
+    <div class="card"><h3 style="margin:0 0 6px;font-size:20px">O usado mais vendido até hoje</h3><p style="margin:0;color:var(--muted);line-height:1.6;font-size:15px">Mesmo depois do fim da produção, o Gol seguiu como o usado mais vendido do Brasil em 2025, com 814.348 unidades (Fenauto). No último ano de produção, 2022, foram 72,6 mil licenciamentos, 6ª posição no ranking.</p></div>
+  </div>
+  <div class="callout yellow" style="margin-top:14px"><b>Como contar as gerações:</b> o Gol teve <b>3 gerações reais de plataforma</b> — BX (1980–1996/2014), AB9/BX evoluída (1994–2014) e PQ24 (2008–2022) — mas o mercado e a VW chamam cada reestilização de “G”, de G1 a G8. Este guia usa a numeração popular <b>G1 a G7, com o “G8” como nota</b>, que é a que o público conhece. O G8 não é uma geração nova: é o facelift de 2018 do G7 (linha 2019).</div>
+  <div class="callout blue" style="margin-top:14px"><b>Os derivados não entram neste guia.</b> Voyage (sedã, lançado em 1981, 4 portas desde janeiro de 1983, volta em 2008 com o G5), Parati (perua, 1982, 5 portas a partir de 1997) e Saveiro (picape, 1982, sobreviveu ao Gol) nasceram da mesma família — a família Gol acumulou <b>10 milhões de unidades em março de 2013</b> — mas aqui é só o hatch Gol, de 1980 a 2022.</div>
+</section>
+
+<!-- TIMELINE -->
+<section id="linha-do-tempo">
+  <div class="sec-head"><span class="no">02</span><h2>Linha do tempo <em>ano a ano</em></h2></div>
+  <p class="sec-intro">De 1980 a 2022, os marcos que importam: lançamento, o motor AP, o GTi com injeção, o Bolinha, o primeiro flex, o Novo Gol, o automático de verdade e a despedida.</p>
+  <div class="timeline">
+    <div class="tl"><div class="year">1980</div><h3>O nascimento: projeto BX, motor 1.3 boxer a ar de 47 cv</h3><p>Apresentado à imprensa em 15 de maio de 1980, o Gol nasce como projeto BX brasileiro para substituir o Fusca. Motor 1.3 boxer refrigerado a ar do Fusca, 47 cv, câmbio manual de 4 marchas e só 3 portas (2 laterais + tampa). O desempenho era fraco — 0 a 100 km/h em 30,3 segundos no primeiro teste da Quatro Rodas — e rendeu os apelidos “Batedeira” e “Chaleira”.</p><div class="tags"><span class="tag y">Lançamento</span><span class="tag">1.3 boxer a ar · 47 cv</span><span class="tag">Só 3 portas</span></div></div>
+
+    <div class="tl"><div class="year">1981</div><h3>Motor 1.6 boxer a ar e as versões S e LS</h3><p>Chega o 1.6 boxer a ar, com 65/66 cv e dupla carburação, nas versões S e LS. É o primeiro passo para tirar o Gol da imagem de carro fraco.</p><div class="tags"><span class="tag">1.6 boxer a ar · 65/66 cv</span><span class="tag">S · LS</span></div></div>
+
+    <div class="tl"><div class="year">1982</div><h3>Série especial Gol Copa</h3><p>Série especial em homenagem à Copa do Mundo. No mesmo ano nascem os derivados Parati e Saveiro — e em 1981 já tinha nascido o sedã Voyage.</p><div class="tags"><span class="tag">Gol Copa</span></div></div>
+
+    <div class="tl"><div class="year">1984</div><h3>Gol GT 1.8, 99 cv — o primeiro esportivo</h3><p>O Gol GT traz o motor 1.8 do Santana, com comando 49G do Golf GTI alemão: 99 cv declarados (potência real estimada em cerca de 105 cv). No mesmo ano, as versões S/LS ganham frente diferente e o motor 1.6 a água (MD-270) começa a conviver com o a ar.</p><div class="tags"><span class="tag y">GT 1.8 · 99 cv</span><span class="tag">Motor a água chega</span></div></div>
+
+    <div class="tl"><div class="year">1985–1986</div><h3>Chega o motor AP — e morre o motor a ar</h3><p>Em 1985, o motor AP (Alta Performance) 1.6 estreia nas versões S/LS, com refrigeração a água; em 1986 o GT passa a usar o AP-1800. Em 1986 acaba o Gol BX refrigerado a ar — o último ano do motor a ar no Gol.</p><div class="tags"><span class="tag y">Motor AP</span><span class="tag">Fim do motor a ar</span></div></div>
+
+    <div class="tl"><div class="year">1987</div><h3>1º facelift, GTS — e o Gol vira líder de vendas</h3><p>Frente mais baixa, faróis retangulares, para-choques envolventes e lanternas maiores. Chega o Gol GTS 1.8, só a álcool, com 99 cv declarados (cerca de 105 a 109 cv reais, segundo estimativas da época — a VW declarava menos para não subir de faixa de imposto) e o primeiro aerofólio de fábrica de um Gol. A versão S vira CL e a LS vira GL. É em 1987 que o Gol assume a liderança de vendas no Brasil — e não larga mais por 27 anos.</p><div class="tags"><span class="tag y">GTS 1.8 · 99 cv</span><span class="tag y">Líder de vendas</span><span class="tag">CL · GL</span></div></div>
+
+    <div class="tl"><div class="year">1988–1989</div><h3>Gol GTi 2.0, 120 cv — o primeiro nacional com injeção eletrônica</h3><p>No fim de 1988, no Salão do Automóvel de São Paulo, é apresentado o Gol GTi: primeiro carro nacional com injeção eletrônica (Bosch LE-Jetronic multiponto), motor AP 2.0 de 120 cv, só a gasolina, com 18,3 kgfm de torque. Chega às lojas em 19 de janeiro de 1989. Em 1989 sai também a série especial Star.</p><div class="tags"><span class="tag y">GTi 2.0 · 120 cv</span><span class="tag y">1ª injeção eletrônica nacional</span><span class="tag">Star</span></div></div>
+
+    <div class="tl"><div class="year">1990–1991</div><h3>Motor Ford na CL e 2º facelift</h3><p>Em 1990, a versão CL troca o AP-1600 pelo AE-1600, derivado do Ford CHT 1.6 (época da Autolatina): menos potente, mais econômico — 12,5 km/l na estrada, segundo a VW. Em 1991, o 2º facelift: grade, faróis e lanternas dianteiras mais estreitos e tampa do porta-malas com vincos suavizados.</p><div class="tags"><span class="tag">AE-1600 (Ford)</span><span class="tag">2º facelift</span></div></div>
+
+    <div class="tl"><div class="year">1992–1994</div><h3>Gol 1000, o popular — e o fim do G1</h3><p>Em 1992 chega o Gol 1000 (AE-1000, 50 cv, derivado do CHT 1.0), beneficiado por incentivo fiscal: vira o mais vendido da linha por custar 17% menos que o CL. Catalisador em todas as versões. Em 1993 volta o AP-1600 para a CL, e a direção hidráulica progressiva vira opcional na GL e de série no GTS e no GTi. Em 1994, última série especial do G1 (Gol Copa, Copa dos EUA) e fim da produção do G1 com motores AP. O Gol 1000 “quadradinho” continua até meados de 1996, convivendo com o G2.</p><div class="tags"><span class="tag y">Gol 1000 · 50 cv</span><span class="tag">Fim do G1 AP · 1994</span><span class="tag">1000 quadrado até 1996</span></div></div>
+
+    <div class="tl"><div class="year">1994</div><h3>G2 “Bolinha”: projeto AB9, carroceria totalmente nova</h3><p>Em setembro de 1994, apresentado no Salão do Automóvel como linha/modelo 1995, o G2 “Bolinha” traz carroceria totalmente nova e arredondada sobre a mesma base BX evoluída, com entre-eixos alongado para 2,46 m. Lançamento com CLi (AP 1.6 e 1.8, injeção monoponto, gasolina e etanol) e GLi 1.8.</p><div class="tags"><span class="tag y">G2 Bolinha</span><span class="tag">Projeto AB9</span><span class="tag">CLi · GLi</span></div></div>
+
+    <div class="tl"><div class="year">1995–1996</div><h3>GTI 16V de 145 cv e o motor AT-1000</h3><p>Em 1995 chegam o 1000i Plus e o GTI 2.0 8V, além da série Rolling Stones (CLi 1.6, 12 mil unidades, AP 1.6 de 76 cv). Em 1996, o GTI 2.0 16V, com 145 cv: motor importado da Alemanha, cabeçote Audi, capô com “bolha” para caber o cabeçote e câmbio alemão do Audi A4. O GTI 8V de 120 cv continua em linha. Em novembro de 1996 é lançado o motor AT-1000 (EA111) 1.0 8V, de 54 a 57 cv, produção própria da VW, substituindo o 1.0 Ford/Autolatina — e em setembro de 1996, o 1.0 16V de 76 cv. Séries Atlanta (Olimpíadas) e TSi 1.8, sucessor visual do GTS.</p><div class="tags"><span class="tag y">GTI 16V · 145 cv</span><span class="tag">AT-1000 (EA111)</span><span class="tag">Rolling Stones · 12 mil</span></div></div>
+
+    <div class="tl"><div class="year">1997–1998</div><h3>Chega o 5-portas (modelo 1998) e os motores “Mi”</h3><p>Em 1997, os AP 1.6 e 1.8 passam a injeção multiponto (viram “Mi”) e os motores EA111 1.0 8V/16V (AT-1000) substituem o AE-1000 Ford. Chega a carroceria de 4 portas laterais — 5 portas contando a tampa — como modelo 1998 (apresentada no fim de 1997). A versão GLS 2.0 Mi substitui o GTI 8V. Em 1998, linha 1999 com novo acabamento interno e direção hidráulica de série a partir da CL 1.6 Mi.</p><div class="tags"><span class="tag y">5 portas (modelo 1998)</span><span class="tag">Motores Mi</span><span class="tag">GLS 2.0 Mi</span></div></div>
+
+    <div class="tl"><div class="year">1999</div><h3>G3 “Bolha”: o Gol mais potente já feito</h3><p>Como modelo 2000, o G3 é uma reestilização profunda do G2 sobre a mesma plataforma AB9/BX alongada, com o motor ainda longitudinal: dianteira “corporativa” estilo Jetta/Bora, interior inspirado na Audi, airbags e ABS opcionais e fim das nomenclaturas CL/GL (pacotes Básico/Luxo/Conforto/Estilo em qualquer motor). Lançado em 2 e 4 portas laterais — o 3-portas some do G3; o G2 antigo segue como entrada “Special”. O GTI 2.0 16V, com 153 cv, é o Gol mais potente já feito, com máxima de 209 km/h.</p><div class="tags"><span class="tag y">G3 Bolha</span><span class="tag y">GTI 16V · 153 cv</span><span class="tag">Airbags e ABS opcionais</span></div></div>
+
+    <div class="tl"><div class="year">2000–2002</div><h3>1.0 16V Turbo de 112 cv — e o fim do GTI</h3><p>Em 2000, o Gol 1.0 16V Turbo, com 112 cv e 15,8 kgfm — o primeiro downsizing da categoria: 0 a 100 km/h em 9,5 segundos e máxima de 192 a 193 km/h. É o fim do GTI, a última versão GTI da família. Série Ouro (Olimpíadas de Sydney). Em 2002, o facelift de meia-vida, o “G3,5”: novos para-choques e grade.</p><div class="tags"><span class="tag y">1.0 16V Turbo · 112 cv</span><span class="tag">Fim do GTI</span><span class="tag">G3,5 · 2002</span></div></div>
+
+    <div class="tl"><div class="year">2003–2005</div><h3>Março de 2003: o primeiro carro flex do Brasil</h3><p>Em março de 2003, o Gol Power 1.6 Total Flex — primeiro carro flex do Brasil (e da América do Sul), com o AP 1.6 de 97 cv na gasolina e 99 cv no etanol. Em 2005, o Gol 1.0 também vira flex, o primeiro 1.0 flex do país, e é lançado o Gol Rallye G3 (AP 1.6 e 1.8, suspensão elevada). Fim do G3 como linha principal.</p><div class="tags"><span class="tag y">Total Flex · 1º do Brasil</span><span class="tag">Power 1.6 · 97/99 cv</span><span class="tag">Rallye G3</span></div></div>
+
+    <div class="tl"><div class="year">2005–2008</div><h3>G4: sai o 2.0, fica só 1.0, 1.6 e 1.8</h3><p>Em agosto de 2005 (linha 2006), o G4 é uma nova reestilização sobre a mesma base de 1994: grade em “V” estilo Fox, painel novo e mais simples — sem suporte para airbag do passageiro — acabamento empobrecido e suspensão mais elevada. O motor 2.0 sai da gama: o teto passa a ser o 1.8. Versões Trend, Plus e Power. Série Copa em 2006 (16 mil unidades, Copa do Mundo) e Rallye G4 em 2007 (1.6 Total Flex, até 103 cv). Em 2008, pequenas mudanças e o motor 1.0 passa de 71 para 75 cv; o G4 passa a conviver com o G5 como versão de entrada.</p><div class="tags"><span class="tag y">G4</span><span class="tag">Fim do 2.0</span><span class="tag">Trend · Plus · Power</span></div></div>
+
+    <div class="tl"><div class="year">2008</div><h3>G5 “Novo Gol”: plataforma PQ24 e motor transversal</h3><p>Em 29 de junho de 2008 (linha 2009), a terceira geração real: plataforma PQ24 (derivada do Polo/Fox), motor transversal pela primeira vez — desde 1980 era longitudinal — e carroceria só de 5 portas no lançamento (o 3-portas só voltaria no G6, em 2012). Motores EA111 VHT flex: 1.0 8V, de 72/76 cv, e 1.6 8V, de 101/104 cv (gasolina/etanol).</p><div class="tags"><span class="tag y">G5 Novo Gol</span><span class="tag y">Motor transversal</span><span class="tag">Só 5 portas</span></div></div>
+
+    <div class="tl"><div class="year">2009–2012</div><h3>I-Motion, o problema do 1.0 VHT e o Rallye G5</h3><p>Em outubro de 2009, o câmbio automatizado I-Motion (Magneti Marelli, embreagem única) no 1.6. No mesmo ano, a VW admitiu problema de lubrificação no 1.0 VHT (óleo de fábrica fora da especificação): campanha de serviço e garantia do motor estendida. Em 2010, as séries Seleção (Copa do Mundo, 3.000 unidades) e Vintage (30 anos, 30 unidades) e o Rallye G5, com suspensão elevada e para-choques da Saveiro Cross. Em 2012, luz de emergência em frenagens bruscas e volante multifuncional; fim do G5 com a chegada do G6.</p><div class="tags"><span class="tag">I-Motion · 2009</span><span class="tag">Rallye G5</span><span class="tag">Seleção · 3.000</span></div></div>
+
+    <div class="tl"><div class="year">2012–2014</div><h3>G6: volta o 3-portas — e chega o MSI 16V</h3><p>Em 2012 (linha 2013), a 1ª reestilização da 3ª geração: nova frente (faróis estilo Fox/Jetta), interior revisto e os motores EA111 1.0 VHT “TEC” (72/76 cv) e 1.6 8V (101/104 cv), com I-Motion opcional no 1.6. Em outubro/novembro de 2012 volta a carroceria de 3 portas (Trendline de entrada), após 4 anos sem ela. Em 2013 (linha 2014), a versão topo Highline e as versões Rallye e Track (1.0 aventureira, em maio de 2013); airbag duplo e ABS passam a ser mais presentes (obrigatórios em 2014). Em 2014 chega o motor EA211 1.6 16V MSI, de 110/120 cv, nas versões mais caras — e o Gol perde a liderança de vendas, para o Palio.</p><div class="tags"><span class="tag y">G6</span><span class="tag">Volta do 3-portas</span><span class="tag y">MSI 1.6 16V · 110/120 cv</span></div></div>
+
+    <div class="tl"><div class="year">2016–2018</div><h3>G7: o 1.0 3 cilindros — e o “G8” com câmbio automático de verdade</h3><p>Em 2016 (linha 2017), a 2ª reestilização da 3ª geração: interior e painel totalmente novos, multimídia, lanternas traseiras com efeito 3D remetendo ao Gol BX e faróis com máscara negra. Motor EA211 1.0 12V 3 cilindros (do up!), de 75/82 cv, nas versões Trendline e Track; a Comfortline mantém o 1.6 8V EA111 (101/104 cv). Em julho de 2018 (linha 2019 — o chamado “G8”), dianteira da Saveiro/Track e câmbio automático de 6 marchas Aisin (conversor de torque) com o 1.6 16V MSI (110/120 cv); fim do I-Motion. O 3-portas é descontinuado: só 5 portas daqui em diante.</p><div class="tags"><span class="tag y">G7</span><span class="tag">1.0 12V 3 cilindros</span><span class="tag y">Automático Aisin 6 marchas</span><span class="tag">Fim do I-Motion</span></div></div>
+
+    <div class="tl"><div class="year">2021–2022</div><h3>Last Edition e o fim: 23 de dezembro de 2022</h3><p>Em 2021, a VW tira de linha os motores 1.6 (8V e 16V); a partir de 2022 só resta o 1.0 12V. Em novembro de 2022, o Gol Last Edition, série de despedida com 1.000 unidades numeradas (650 no Brasil, 350 na América Latina), por R$ 95.990, motor 1.0 MPI de 77/84 cv e câmbio manual de 5 marchas, na cor vermelho Sunset. Esgotou em 24 horas — uma fonte diz 30 minutos. Em 23 de dezembro de 2022, uma sexta-feira, o último Gol sai da linha de montagem em Taubaté (SP), após 42 anos. O sucessor na fábrica e na entrada da gama é o Polo Track. Um lote final de cerca de 1.000 unidades só foi terminado em janeiro de 2023 por falta de semicondutores e foi emplacado como modelo 2023.</p><div class="tags"><span class="tag y">Last Edition · 1.000 unidades</span><span class="tag y">Fim de produção · 23/12/2022</span><span class="tag">Polo Track</span></div></div>
+  </div>
+</section>
+
+<!-- VERSÕES E MOTORES -->
+<section id="versoes">
+  <div class="sec-head"><span class="no">03</span><h2>Todas as <em>versões e motores</em></h2></div>
+  <p class="sec-intro">A gama completa, geração por geração. Potências em cv (gasolina/etanol quando flex; quando só um número, é gasolina, salvo indicação). Torque em kgfm, salvo indicação. Câmbio manual de 5 marchas, salvo indicação. “—” significa que a pesquisa não localizou o dado com fonte confiável — não foi inventado.</p>
+
+  <h3 class="gen">G1 <span>“Quadrado” · 1980–1994</span> <span style="color:var(--muted);font-size:16px">· Gol 1000 quadrado até 1996</span></h3>
+  <div class="table-card"><table class="stack">
+    <thead><tr><th>Versão</th><th>Anos</th><th>Motor</th><th>Potência</th><th>Torque</th><th>Câmbio</th></tr></thead>
+    <tbody>
+      <tr><td data-label="Versão"><strong>L / Básica 1.3</strong></td><td data-label="Anos">1980–1981</td><td data-label="Motor">1.3 boxer a ar</td><td data-label="Potência">47 cv</td><td data-label="Torque">—</td><td data-label="Câmbio">Manual 4 marchas</td></tr>
+      <tr><td data-label="Versão"><strong>1.6 boxer a ar (S/LS)</strong></td><td data-label="Anos">1981–1986</td><td data-label="Motor">1.6 boxer a ar</td><td data-label="Potência">65–66 cv</td><td data-label="Torque">12,0 kgfm</td><td data-label="Câmbio">Manual 4 marchas</td></tr>
+      <tr><td data-label="Versão"><strong>GT 1.8</strong></td><td data-label="Anos">1984–1987</td><td data-label="Motor">1.8 MD/AP</td><td data-label="Potência">99 cv declarados</td><td data-label="Torque">—</td><td data-label="Câmbio">Manual 5 marchas</td></tr>
+      <tr><td data-label="Versão"><strong>S/LS 1.6 a água (MD-270)</strong></td><td data-label="Anos">1985–1986</td><td data-label="Motor">1.6 MD-270</td><td data-label="Potência">78–81 cv</td><td data-label="Torque">—</td><td data-label="Câmbio">Manual 4/5 marchas</td></tr>
+      <tr><td data-label="Versão"><strong>AP 1.6 (CL/GL)</strong></td><td data-label="Anos">1985–1994</td><td data-label="Motor">AP 1.6 8V</td><td data-label="Potência">75–99 cv (faixa da família)</td><td data-label="Torque">—</td><td data-label="Câmbio">Manual 5 marchas</td></tr>
+      <tr><td data-label="Versão"><strong>GTS 1.8</strong></td><td data-label="Anos">1987–1994</td><td data-label="Motor">AP 1.8 8V (álcool)</td><td data-label="Potência">99 cv declarados (~105–109 cv reais)</td><td data-label="Torque">—</td><td data-label="Câmbio">Manual 5 marchas</td></tr>
+      <tr><td data-label="Versão"><strong>GTi 2.0</strong></td><td data-label="Anos">1988/1989–1994</td><td data-label="Motor">AP 2.0 8V, injeção Bosch LE-Jetronic</td><td data-label="Potência">120 cv</td><td data-label="Torque">18,3 kgfm</td><td data-label="Câmbio">Manual 5 marchas</td></tr>
+      <tr><td data-label="Versão"><strong>CL 1.6 AE (CHT/Ford)</strong></td><td data-label="Anos">1990–1992</td><td data-label="Motor">AE-1600 8V</td><td data-label="Potência">82 cv</td><td data-label="Torque">—</td><td data-label="Câmbio">Manual 5 marchas</td></tr>
+      <tr><td data-label="Versão"><strong>Gol 1000</strong></td><td data-label="Anos">1992–1996</td><td data-label="Motor">AE-1000 (CHT/Ford) 8V</td><td data-label="Potência">50–52 cv</td><td data-label="Torque">—</td><td data-label="Câmbio">Manual 4/5 marchas</td></tr>
+    </tbody>
+  </table></div>
+  <p class="note">Divergência registrada: o 1.3 boxer é citado como 42 cv por algumas fontes e 47 cv por outras (a Quatro Rodas mediu 50 cv SAE no teste de época). Este guia usa 47 cv, o valor de catálogo mais citado no Brasil. O GTi é citado como 120, 121 ou 125 cv — usa-se 120 cv, o mais repetido.</p>
+
+  <h3 class="gen">G2 <span>“Bolinha” · 1994–1999</span></h3>
+  <div class="table-card"><table class="stack">
+    <thead><tr><th>Versão</th><th>Anos</th><th>Motor</th><th>Potência</th><th>Torque</th><th>Câmbio</th></tr></thead>
+    <tbody>
+      <tr><td data-label="Versão"><strong>1000i / 1000i Plus</strong></td><td data-label="Anos">1995–1997</td><td data-label="Motor">AE-1000 (Ford) 8V</td><td data-label="Potência">50–52 cv</td><td data-label="Torque">—</td><td data-label="Câmbio">Manual 5 marchas</td></tr>
+      <tr><td data-label="Versão"><strong>CLi 1.6</strong></td><td data-label="Anos">1994–1997</td><td data-label="Motor">AP 1.6 8V monoponto → multiponto (1997)</td><td data-label="Potência">86 cv (1995) → 81 cv (1996)</td><td data-label="Torque">—</td><td data-label="Câmbio">Manual 5 marchas</td></tr>
+      <tr><td data-label="Versão"><strong>CLi/GLi 1.8</strong></td><td data-label="Anos">1994–1997</td><td data-label="Motor">AP 1.8 8V</td><td data-label="Potência">91 cv</td><td data-label="Torque">—</td><td data-label="Câmbio">Manual 5 marchas</td></tr>
+      <tr><td data-label="Versão"><strong>GTI 2.0 8V</strong></td><td data-label="Anos">1995–1996</td><td data-label="Motor">AP 2.0 8V</td><td data-label="Potência">109–120 cv (conforme ano)</td><td data-label="Torque">—</td><td data-label="Câmbio">Manual 5 marchas</td></tr>
+      <tr><td data-label="Versão"><strong>GTI 2.0 16V</strong></td><td data-label="Anos">1996–1999</td><td data-label="Motor">AP 2.0 16V (Alemanha/Audi)</td><td data-label="Potência">141–145 cv</td><td data-label="Torque">17,8–18,5 kgfm</td><td data-label="Câmbio">Manual 5 marchas (Audi A4)</td></tr>
+      <tr><td data-label="Versão"><strong>1000 Mi (AT-1000) 8V</strong></td><td data-label="Anos">1996/1997–1999</td><td data-label="Motor">EA111 AT-1000 8V</td><td data-label="Potência">54–57 cv</td><td data-label="Torque">9,7 kgfm</td><td data-label="Câmbio">Manual 5 marchas</td></tr>
+      <tr><td data-label="Versão"><strong>1.0 16V (AT/EA111)</strong></td><td data-label="Anos">1996/1997–1999</td><td data-label="Motor">EA111 1.0 16V</td><td data-label="Potência">69–76 cv</td><td data-label="Torque">9,7 kgfm</td><td data-label="Câmbio">Manual 5 marchas</td></tr>
+      <tr><td data-label="Versão"><strong>TSi 1.8 → 2.0</strong></td><td data-label="Anos">1996–1997</td><td data-label="Motor">AP 1.8, depois 2.0</td><td data-label="Potência">91 cv → 111 cv</td><td data-label="Torque">—</td><td data-label="Câmbio">Manual 5 marchas</td></tr>
+      <tr><td data-label="Versão"><strong>GLS 2.0 Mi</strong></td><td data-label="Anos">1997–1999</td><td data-label="Motor">AP 2.0 8V</td><td data-label="Potência">111 cv</td><td data-label="Torque">—</td><td data-label="Câmbio">Manual 5 marchas</td></tr>
+    </tbody>
+  </table></div>
+  <p class="note">Divergências registradas: o GTI 16V é citado como 141 cv (teste da FlatOut), 144 cv, 145 cv e até 153 cv — este guia usa 145 cv para o G2 (o 153 cv é do GTI do G3). O 1.0 16V: AT-1000 16V (1997) = 69 cv; EA111 1.0 16V (1998 em diante) = 76 cv — especificações de anos diferentes. Série Rolling Stones (1995): CLi 1.6, 12 mil unidades, AP 1.6 de 76 cv. Séries Atlanta e TSi também em 1996.</p>
+
+  <h3 class="gen">G3 <span>“Bolha” · 1999–2005</span></h3>
+  <div class="table-card"><table class="stack">
+    <thead><tr><th>Versão</th><th>Anos</th><th>Motor</th><th>Potência</th><th>Torque</th><th>Câmbio</th></tr></thead>
+    <tbody>
+      <tr><td data-label="Versão"><strong>1.0 8V Mi</strong></td><td data-label="Anos">1999–2005</td><td data-label="Motor">EA111 1.0 8V</td><td data-label="Potência">65 cv (gasolina); 71/72 cv flex (a partir de 2005)</td><td data-label="Torque">9,1 kgfm</td><td data-label="Câmbio">Manual 5 marchas</td></tr>
+      <tr><td data-label="Versão"><strong>1.0 16V</strong></td><td data-label="Anos">1999–2002</td><td data-label="Motor">EA111 1.0 16V</td><td data-label="Potência">76 cv</td><td data-label="Torque">9,7 kgfm</td><td data-label="Câmbio">Manual 5 marchas</td></tr>
+      <tr><td data-label="Versão"><strong>1.0 16V Turbo</strong></td><td data-label="Anos">2000–2003</td><td data-label="Motor">EA111 1.0 16V Turbo</td><td data-label="Potência">112 cv</td><td data-label="Torque">15,8 kgfm</td><td data-label="Câmbio">Manual 5 marchas</td></tr>
+      <tr><td data-label="Versão"><strong>1.6 Mi / Total Flex</strong></td><td data-label="Anos">1999–2005</td><td data-label="Motor">AP 1.6 8V</td><td data-label="Potência">97 cv (G) / 99 cv (E) flex; 101 cv (G) só gasolina</td><td data-label="Torque">14,1 (G) / 14,4 (E) kgfm</td><td data-label="Câmbio">Manual 5 marchas</td></tr>
+      <tr><td data-label="Versão"><strong>1.8 Mi</strong></td><td data-label="Anos">1999–2005</td><td data-label="Motor">AP 1.8 8V</td><td data-label="Potência">99 cv; 103/106 cv flex</td><td data-label="Torque">15,5 kgfm</td><td data-label="Câmbio">Manual 5 marchas</td></tr>
+      <tr><td data-label="Versão"><strong>2.0 Mi</strong></td><td data-label="Anos">1999–2002</td><td data-label="Motor">AP 2.0 8V</td><td data-label="Potência">111 cv</td><td data-label="Torque">17,3 kgfm</td><td data-label="Câmbio">Manual 5 marchas</td></tr>
+      <tr><td data-label="Versão"><strong>GTI 2.0 16V</strong></td><td data-label="Anos">1999–2000</td><td data-label="Motor">AP 2.0 16V (Alemanha)</td><td data-label="Potência">153 cv</td><td data-label="Torque">—</td><td data-label="Câmbio">Manual 5 marchas</td></tr>
+      <tr><td data-label="Versão"><strong>Power 1.6 Total Flex</strong></td><td data-label="Anos">2003–2005</td><td data-label="Motor">AP 1.6 flex</td><td data-label="Potência">97/99 cv</td><td data-label="Torque">14,1/14,4 kgfm</td><td data-label="Câmbio">Manual 5 marchas</td></tr>
+      <tr><td data-label="Versão"><strong>Rallye 1.6/1.8</strong></td><td data-label="Anos">2005</td><td data-label="Motor">AP 1.6 / 1.8</td><td data-label="Potência">97–99 / 103–106 cv</td><td data-label="Torque">—</td><td data-label="Câmbio">Manual 5 marchas</td></tr>
+    </tbody>
+  </table></div>
+  <p class="note">O GTI do G3 é citado como 144 cv por uma fonte e 153 cv por outra — este guia usa 153 cv, o valor da Wikipedia PT para o GTI 1999–2000. O 1.0 16V Turbo: 0 a 100 km/h em 9,5 s e máxima de 192 a 193 km/h.</p>
+
+  <h3 class="gen">G4 <span>2005–2008 como linha principal · produção até início de 2014</span></h3>
+  <div class="table-card"><table class="stack">
+    <thead><tr><th>Versão</th><th>Anos</th><th>Motor</th><th>Potência</th><th>Torque</th><th>Câmbio</th></tr></thead>
+    <tbody>
+      <tr><td data-label="Versão"><strong>1.0 Total Flex</strong></td><td data-label="Anos">2005–2014</td><td data-label="Motor">EA111 1.0 8V flex</td><td data-label="Potência">68/71 cv → 72/76 cv (2008: 71 → 75 cv)</td><td data-label="Torque">—</td><td data-label="Câmbio">Manual 5 marchas</td></tr>
+      <tr><td data-label="Versão"><strong>1.6 Total Flex (Plus/Power)</strong></td><td data-label="Anos">2005–2010</td><td data-label="Motor">AP 1.6 8V flex</td><td data-label="Potência">97/99 cv</td><td data-label="Torque">14,1/14,4 kgfm</td><td data-label="Câmbio">Manual 5 marchas</td></tr>
+      <tr><td data-label="Versão"><strong>1.8 Total Flex (Power)</strong></td><td data-label="Anos">2005–2010</td><td data-label="Motor">AP 1.8 8V flex</td><td data-label="Potência">103/106 cv</td><td data-label="Torque">—</td><td data-label="Câmbio">Manual 5 marchas</td></tr>
+      <tr><td data-label="Versão"><strong>Ecomotion 1.0</strong></td><td data-label="Anos">2010–2014</td><td data-label="Motor">EA111 1.0 8V flex</td><td data-label="Potência">72/76 cv</td><td data-label="Torque">—</td><td data-label="Câmbio">Manual 5 marchas</td></tr>
+      <tr><td data-label="Versão"><strong>Rallye 1.6</strong></td><td data-label="Anos">2007–2010</td><td data-label="Motor">AP 1.6 flex</td><td data-label="Potência">até 103 cv</td><td data-label="Torque">—</td><td data-label="Câmbio">Manual 5 marchas</td></tr>
+    </tbody>
+  </table></div>
+  <p class="note">O 2.0 saiu da gama no G4 — o G4 só teve 1.0, 1.6 e 1.8 (e, no fim, só 1.0). O G4 saiu de linha porque não comportava airbag duplo e ABS, obrigatórios em 2014; deu lugar ao up!.</p>
+
+  <h3 class="gen">G5 <span>“Novo Gol” · 2008–2012</span></h3>
+  <div class="table-card"><table class="stack">
+    <thead><tr><th>Versão</th><th>Anos</th><th>Motor</th><th>Potência</th><th>Torque</th><th>Câmbio</th></tr></thead>
+    <tbody>
+      <tr><td data-label="Versão"><strong>1.0 (Trend)</strong></td><td data-label="Anos">2008–2012</td><td data-label="Motor">EA111 VHT 1.0 8V flex</td><td data-label="Potência">72/76 cv</td><td data-label="Torque">9,7 (G) / 10,6 (E) kgfm</td><td data-label="Câmbio">Manual 5 marchas</td></tr>
+      <tr><td data-label="Versão"><strong>Power 1.6</strong></td><td data-label="Anos">2008–2012</td><td data-label="Motor">EA111 VHT 1.6 8V flex</td><td data-label="Potência">101/104 cv</td><td data-label="Torque">15,4 (G) / 15,6 (E) kgfm</td><td data-label="Câmbio">Manual 5 marchas; I-Motion (2009–)</td></tr>
+      <tr><td data-label="Versão"><strong>Rallye 1.6</strong></td><td data-label="Anos">2010/2011–2012</td><td data-label="Motor">EA111 VHT 1.6 8V flex</td><td data-label="Potência">101/104 cv</td><td data-label="Torque">15,6 kgfm (E)</td><td data-label="Câmbio">Manual 5 marchas; I-Motion</td></tr>
+    </tbody>
+  </table></div>
+  <p class="note">Plataforma PQ24 (consenso das fontes; uma fonte fala em base derivada da PQ25 com traseira PQ24, a “PQ24,5”). Séries Seleção (2010, 3.000 unidades) e Vintage (2010, 30 unidades). O Ecomotion 1.0 está confirmado no G4 (2010); sua existência também no G5 não foi confirmada na pesquisa e não entra na tabela do G5.</p>
+
+  <h3 class="gen">G6 <span>2012–2016</span></h3>
+  <div class="table-card"><table class="stack">
+    <thead><tr><th>Versão</th><th>Anos</th><th>Motor</th><th>Potência</th><th>Torque</th><th>Câmbio</th></tr></thead>
+    <tbody>
+      <tr><td data-label="Versão"><strong>1.0 (Trendline)</strong></td><td data-label="Anos">2012–2016</td><td data-label="Motor">EA111 TEC 1.0 8V flex</td><td data-label="Potência">72/76 cv</td><td data-label="Torque">9,7/10,6 kgfm</td><td data-label="Câmbio">Manual 5 marchas</td></tr>
+      <tr><td data-label="Versão"><strong>1.6 (Power/Highline)</strong></td><td data-label="Anos">2012–2016</td><td data-label="Motor">EA111 VHT 1.6 8V flex</td><td data-label="Potência">101/104 cv</td><td data-label="Torque">15,4/15,6 kgfm</td><td data-label="Câmbio">Manual 5 marchas; I-Motion</td></tr>
+      <tr><td data-label="Versão"><strong>Rallye / Track 1.6</strong></td><td data-label="Anos">2013–2016</td><td data-label="Motor">EA111 1.6 8V flex</td><td data-label="Potência">101/104 cv</td><td data-label="Torque">15,6 kgfm</td><td data-label="Câmbio">Manual 5 marchas</td></tr>
+      <tr><td data-label="Versão"><strong>1.6 MSI 16V</strong></td><td data-label="Anos">2014–2016</td><td data-label="Motor">EA211 MSI 1.6 16V flex</td><td data-label="Potência">110/120 cv</td><td data-label="Torque">158 Nm (G) / 168 Nm (E)</td><td data-label="Câmbio">Manual 5 marchas; I-Motion (2014–2016)</td></tr>
+    </tbody>
+  </table></div>
+  <p class="note">O MSI é citado como 118 cv por uma fonte (arredondamento de kW para cv) — este guia usa 110/120 cv, o valor mais repetido. Versão topo Highline a partir da linha 2014; Track 1.0 aventureira em maio de 2013.</p>
+
+  <h3 class="gen">G7 <span>2016–2022</span> <span style="color:var(--muted);font-size:16px">· “G8” = facelift de 2018 (linha 2019)</span></h3>
+  <div class="table-card"><table class="stack">
+    <thead><tr><th>Versão</th><th>Anos</th><th>Motor</th><th>Potência</th><th>Torque</th><th>Câmbio</th></tr></thead>
+    <tbody>
+      <tr><td data-label="Versão"><strong>Trendline/Track 1.0</strong></td><td data-label="Anos">2016–2022</td><td data-label="Motor">EA211 MPI 1.0 12V 3 cil. flex</td><td data-label="Potência">75/82 cv (G/E)</td><td data-label="Torque">9,7 (G) / 10,4 (E) kgfm</td><td data-label="Câmbio">Manual 5 marchas</td></tr>
+      <tr><td data-label="Versão"><strong>Comfortline 1.6</strong></td><td data-label="Anos">2016–2021</td><td data-label="Motor">EA111 1.6 8V flex</td><td data-label="Potência">101/104 cv</td><td data-label="Torque">15,4/15,6 kgfm</td><td data-label="Câmbio">Manual 5 marchas</td></tr>
+      <tr><td data-label="Versão"><strong>1.6 MSI 16V</strong></td><td data-label="Anos">2016–2021</td><td data-label="Motor">EA211 MSI 1.6 16V flex</td><td data-label="Potência">110/120 cv</td><td data-label="Torque">158/168 Nm</td><td data-label="Câmbio">Manual 5 marchas; Automático 6 marchas Aisin (2018–2021)</td></tr>
+      <tr><td data-label="Versão"><strong>Last Edition 1.0</strong></td><td data-label="Anos">2022</td><td data-label="Motor">EA211 MPI 1.0 12V flex</td><td data-label="Potência">77/84 cv</td><td data-label="Torque">9,7/10,4 kgfm</td><td data-label="Câmbio">Manual 5 marchas</td></tr>
+    </tbody>
+  </table></div>
+  <p class="note">O MSI automático (2018–2021): 120 cv, 16,8 kgfm, 0 a 100 km/h em 10,1 segundos. A Last Edition: 1.000 unidades numeradas (650 no Brasil, 350 na América Latina), R$ 95.990, vermelho Sunset (uma fonte diz “Cinza Sunset”).</p>
+</section>
+
+<!-- ESPAÇO -->
+<section id="espaco">
+  <div class="sec-head"><span class="no">04</span><h2>Espaço: o porta-malas <em>nunca mudou</em></h2></div>
+  <p class="sec-intro">O porta-malas ficou em 285 litros do G2 ao G8 — praticamente não mudou em 28 anos. O tanque cresceu de 51 litros (G2 a G4) para 55 litros (G5 em diante). O entre-eixos saltou de 2.358 mm no G1 para cerca de 2.465 mm no G2 em diante — e ficou nisso até o fim.</p>
+  <div class="card" style="margin-bottom:14px">
+    <div class="bars">
+      <div class="bar-row"><div class="lbl">Porta-malas · G2 ao G8<small>285 L — o mesmo por 28 anos</small></div><div class="bar-track"><div class="bar-fill" style="width:100%"></div></div><div class="bar-val">285 L</div></div>
+      <div class="bar-row"><div class="lbl">Porta-malas · G1<small>não informado</small></div><div class="bar-track"><div class="bar-fill cargo" style="width:0%"></div></div><div class="bar-val">—</div></div>
+      <div class="bar-row"><div class="lbl">Tanque · G2 a G4<small>51 L</small></div><div class="bar-track"><div class="bar-fill" style="width:93%"></div></div><div class="bar-val">51 L</div></div>
+      <div class="bar-row"><div class="lbl">Tanque · G5 em diante<small>55 L</small></div><div class="bar-track"><div class="bar-fill" style="width:100%"></div></div><div class="bar-val">55 L</div></div>
+    </div>
+    <p class="note">Barras em escala entre si. O porta-malas do G1 não foi confirmado em nenhuma fonte confiável e aparece como “não informado” — a única ficha encontrada (285 L) se contradiz no entre-eixos e não foi usada.</p>
+  </div>
+  <div class="table-card"><table class="stack">
+    <thead><tr><th>Geração</th><th>Porta-malas</th><th>Entre-eixos</th><th>Tanque</th><th>Comprimento</th></tr></thead>
+    <tbody>
+      <tr><td data-label="Geração"><strong>G1 (1980–1994)</strong></td><td data-label="Porta-malas">não informado</td><td data-label="Entre-eixos">2.358 mm</td><td data-label="Tanque">não informado</td><td data-label="Comprimento">3.790 mm</td></tr>
+      <tr><td data-label="Geração"><strong>G2 (1994–1999)</strong></td><td data-label="Porta-malas">285 L*</td><td data-label="Entre-eixos">2.460–2.468 mm</td><td data-label="Tanque">51 L*</td><td data-label="Comprimento">~3.883 mm</td></tr>
+      <tr><td data-label="Geração"><strong>G3 (1999–2005)</strong></td><td data-label="Porta-malas">285 L</td><td data-label="Entre-eixos">2.468 mm</td><td data-label="Tanque">51 L</td><td data-label="Comprimento">3.883 mm</td></tr>
+      <tr><td data-label="Geração"><strong>G4 (2005–2014)</strong></td><td data-label="Porta-malas">285 L*</td><td data-label="Entre-eixos">2.465–2.468 mm*</td><td data-label="Tanque">51 L</td><td data-label="Comprimento">—</td></tr>
+      <tr><td data-label="Geração"><strong>G5 (2008–2012)</strong></td><td data-label="Porta-malas">285 L</td><td data-label="Entre-eixos">2.465 mm</td><td data-label="Tanque">55 L</td><td data-label="Comprimento">3.899 mm</td></tr>
+      <tr><td data-label="Geração"><strong>G6 (2012–2016)</strong></td><td data-label="Porta-malas">285 L</td><td data-label="Entre-eixos">2.465 mm</td><td data-label="Tanque">55 L</td><td data-label="Comprimento">3.895 mm</td></tr>
+      <tr><td data-label="Geração"><strong>G7/G8 (2016–2022)</strong></td><td data-label="Porta-malas">285 L</td><td data-label="Entre-eixos">2.465–2.467 mm</td><td data-label="Tanque">55 L</td><td data-label="Comprimento">3.892–3.899 mm</td></tr>
+    </tbody>
+  </table></div>
+  <p class="note">* G2 e G4: o porta-malas de 285 L e o tanque de 51 L são os valores da plataforma (medidos no G3); nenhuma fonte consultada traz ficha própria do G2 ou do G4 com esses números — por isso estão com asterisco. O tanque de 51 L do G4 está confirmado pela Wikipedia PT. O comprimento do G4 não foi localizado.</p>
+</section>
+
+<!-- CONSUMO -->
+<section id="consumo">
+  <div class="sec-head"><span class="no">05</span><h2>Consumo: os valores <em>reais</em></h2></div>
+  <p class="sec-intro">Os números variam por ano, versão, combustível, estado de manutenção, trânsito e uso do ar-condicionado. O Inmetro (PBEV) só passou a medir e publicar etiquetas de consumo de forma sistemática a partir do fim dos anos 2000 — <strong style="color:#fff">para G1, G2 e G3 não existe número Inmetro</strong>: o que existe é ficha de fabricante (ciclo NBR, historicamente otimista) e relato de dono. Onde a VW divulgou número otimista desmentido depois, os dois estão lado a lado e o da fabricante está marcado como inflado.</p>
+  <div class="callout red" style="margin-bottom:14px"><b>O caso mais claro de número inflado: Gol G5 1.0.</b> A VW divulgou (ficha técnica Quatro Rodas, ciclo NBR 7024/6601) para o Gol G5 Trend 1.0 8V 2010: <b>14,1 km/l na cidade e 18,6 km/l na estrada com gasolina</b> (9,6 / 12,6 km/l com etanol). O Inmetro (PBEV) para o mesmo carro: <b>10,8 km/l na cidade e 14,1 km/l na estrada com gasolina</b> (7,4 / 9,6 km/l com etanol). O número de estrada da VW é <b>4,5 km/l maior</b> que o do Inmetro. É o mesmo padrão que o canal já rejeitou no vídeo do Astra: número de fabricante em ciclo de laboratório antigo não é consumo real. <b>Use o Inmetro.</b></div>
+  <div class="table-card"><table class="stack">
+    <thead><tr><th>Versão / ano</th><th>Cidade (G / E)</th><th>Estrada (G / E)</th><th>Fonte</th></tr></thead>
+    <tbody>
+      <tr><td data-label="Versão"><strong>Gol G4 1.0 EA111 flex (2008–2014)</strong></td><td data-label="Cidade">10,5 / 7,4 km/l</td><td data-label="Estrada">12,3 / 8,6 km/l</td><td data-label="Fonte">MaxTurbos, citando Inmetro</td></tr>
+      <tr><td data-label="Versão"><strong>Gol G4 1.6 Power 2009</strong></td><td data-label="Cidade">— / 8,8 km/l (etanol)*</td><td data-label="Estrada">— / 12,4 km/l (etanol)*</td><td data-label="Fonte">MaxTurbos</td></tr>
+      <tr><td data-label="Versão"><strong>Gol G5 1.0 2010</strong></td><td data-label="Cidade">10,8 / 7,4 km/l</td><td data-label="Estrada">14,1 / 9,6 km/l</td><td data-label="Fonte">Inmetro (via Todas as Respostas)</td></tr>
+      <tr><td data-label="Versão"><strong>Gol G5 1.6 2012</strong></td><td data-label="Cidade">10,4 / 7,1 km/l</td><td data-label="Estrada">13,7 / 9,4 km/l</td><td data-label="Fonte">Inmetro (via Todas as Respostas)</td></tr>
+      <tr><td data-label="Versão"><strong>Gol G6 1.0 2015 (EA111)</strong></td><td data-label="Cidade">11,6 / 7,7 km/l</td><td data-label="Estrada">13,9 / 9,6 km/l</td><td data-label="Fonte">MF Veículos, tabela Inmetro 2015</td></tr>
+      <tr><td data-label="Versão"><strong>Gol G7/G8 1.0 MPI 2019–2022</strong></td><td data-label="Cidade">12,9–13,3 / 8,9–9,1 km/l</td><td data-label="Estrada">14,2–14,9 / 9,9–10,4 km/l</td><td data-label="Fonte">Trocando Marcha (faixas Inmetro)</td></tr>
+      <tr><td data-label="Versão"><strong>Gol G7/G8 1.0 MPI (outra etiqueta)</strong></td><td data-label="Cidade">13,7 / 9,4 km/l</td><td data-label="Estrada">15,2 / 10,7 km/l</td><td data-label="Fonte">Mobiauto, consumo Inmetro</td></tr>
+      <tr><td data-label="Versão"><strong>Gol G8 1.6 MSI automático</strong></td><td data-label="Cidade">11,1 / 7,7 km/l</td><td data-label="Estrada">13,6 / 9,6 km/l</td><td data-label="Fonte">Autoo, Inmetro</td></tr>
+      <tr><td data-label="Versão"><strong>Gol G8 1.6 8V manual</strong></td><td data-label="Cidade">11,1 / 7,8 km/l</td><td data-label="Estrada">13,6 / 9,5 km/l</td><td data-label="Fonte">Autoo, Inmetro</td></tr>
+      <tr><td data-label="Versão"><strong>Gol Ecomotion 1.0 8V (G4/G5)</strong></td><td data-label="Cidade">9,8 / 8,4 km/l</td><td data-label="Estrada">14,1 / 12,0 km/l</td><td data-label="Fonte">MaxTurbos / Todas as Respostas, Inmetro nota A</td></tr>
+      <tr><td data-label="Versão"><strong>Gol G5 Trend 1.0 2010 — número da VW</strong></td><td data-label="Cidade"><span class="pill bad">INFLADO</span> 14,1 / 9,6 km/l</td><td data-label="Estrada"><span class="pill bad">INFLADO</span> 18,6 / 12,6 km/l</td><td data-label="Fonte">Ficha VW (Quatro Rodas, ciclo NBR) — só para contraste, não é consumo real</td></tr>
+    </tbody>
+  </table></div>
+  <p class="note">* O MaxTurbos publica “8,8 cidade / 12,4 estrada” para o Power 1.6 2009 sem deixar claro o combustível da coluna; a mesma fonte, em outra página, traz 9,4 km/l (etanol) / 13,7 km/l (gasolina) na estrada para o G4 1.6 — por isso o número da linha está marcado como etanol (o mais plausível). Consumo Inmetro exato do Gol G6 1.0 por ano (2012–2016) não confirmado ano a ano: só foi localizado o número de 2015. Para o G7/G8 1.0, as fontes divergem entre faixas — usa-se a faixa 12,9–13,7 na cidade e 14,2–15,2 na estrada (gasolina), citando as três fontes.</p>
+  <div class="grid3">
+    <div class="card"><h3 style="margin:0 0 6px;font-size:20px">Na rua · donos do G4 1.0</h3><p style="margin:0;color:var(--muted);line-height:1.6;font-size:15px">Faixa de rua de <strong style="color:#fff">7,5 a 10 km/l na cidade e 12 a 14,5 km/l na estrada</strong>, conforme combustível e estado do carro; carro bem mantido fica no topo da faixa. (Trocando Marcha)</p></div>
+    <div class="card"><h3 style="margin:0 0 6px;font-size:20px">Na rua · donos do G5 1.0</h3><p style="margin:0;color:var(--muted);line-height:1.6;font-size:15px">Dono de Gol G5 1.0 2009 (Quatro Rodas/AutoLivraria): <strong style="color:#fff">10 km/l na cidade e 13 na estrada com gasolina</strong> (podendo chegar a 15 andando tranquilo); 7 na cidade e 10 na estrada com etanol. Outro dono (Trend 1.0 2010) relatou 14,5 km/l na cidade com gasolina — número bem acima do Inmetro, tratado aqui como <strong style="color:#fff">relato isolado, não como média</strong>.</p></div>
+    <div class="card"><h3 style="margin:0 0 6px;font-size:20px">Na rua · G8 1.6 MSI automático</h3><p style="margin:0;color:var(--muted);line-height:1.6;font-size:15px">Teste de longa duração (Autoentusiastas, 30 dias, cerca de 60% urbano): <strong style="color:#fff">10 km/l reais</strong> (misto). O Inmetro do mesmo carro é 11,1 na cidade e 13,6 na estrada (gasolina) — o uso real urbano ficou abaixo da etiqueta.</p></div>
+  </div>
+  <div class="grid2" style="margin-top:14px">
+    <div class="card"><h3 style="margin:0 0 6px;font-size:20px">G3 — faixas relatadas por donos (não é tabela Inmetro)</h3><p style="margin:0;color:var(--muted);line-height:1.6;font-size:15px">1.0 8V gasolina: 9,5–10,5 na cidade / 13,5–14,5 na estrada. 1.0 16V gasolina: 8,5–9,5 / 13,0–14,0. 1.0 16V Turbo gasolina: 7,5–8,5 / 11,5–13,0. 1.6 AP gasolina: 9,5–10,5 / 13,5–15,0 (flex: 9,0–10,0 / 12,5–14,0 na gasolina; 6,5–7,5 / 9,0–10,0 no etanol). 1.8 AP: 8,5–9,5 / 12,0–13,5. 2.0 GTI 16V: 7,0–8,0 / 11,0–12,5. (TurboNotícias — compilação de relatos e fichas, não tabela Inmetro.) O próprio Trocando Marcha alerta que, para o G3, “os relatos são vagos e as fichas de internet se contradizem” — não cravar número único. Ficha de época do G3 1.6 Mi: 10,9 km/l na cidade / 15,3 km/l na estrada (gasolina).</p></div>
+    <div class="card"><h3 style="margin:0 0 6px;font-size:20px">G2 e G6 — referências de catálogo e de dono</h3><p style="margin:0;color:var(--muted);line-height:1.6;font-size:15px">G2 (fichas de época/catálogo, não Inmetro): 1.0 8V cerca de 13 na cidade / 16 na estrada (gasolina); 1.0 16V cerca de 11 / 14; 1.6 8V cerca de 10 / 13; GTI 2.0 16V cerca de 7 / 10. (VerificarAuto.) G6 1.0 2015 (dono, Olho no Carro, citado por MF Veículos): cerca de 1.000 km rodados, média de <strong style="color:#fff">12,5 km/l com etanol e ar sempre ligado</strong> (uso misto/estrada).</p></div>
+  </div>
+  <div class="callout yellow" style="margin-top:14px"><b>Resumo para guardar:</b> 1.0 antigo (G3/G4): na rua, cerca de 7,5–10 km/l na cidade e 12–14,5 na estrada (gasolina). 1.0 VHT (G5/G6): Inmetro cerca de 10,8–11,6 na cidade e 13,9–14,1 na estrada (gasolina). <b>1.0 3 cilindros (G7/G8): Inmetro cerca de 13 na cidade e 14–15 na estrada (gasolina); cerca de 9 / 10 no etanol — o Gol mais econômico da história.</b> 1.6 AP (G3/G4): cerca de 9,5–10,5 na cidade e 13,5–15 na estrada (gasolina); flex com etanol, 6,5–7,5 na cidade. 1.6 VHT (G5/G6): Inmetro 10,4 na cidade e 13,7 na estrada (gasolina, 2012). 1.6 MSI automático (G8): Inmetro 11,1 na cidade e 13,6 na estrada (gasolina); uso real urbano cerca de 10 km/l.</div>
+</section>
+
+<!-- PROBLEMAS -->
+<section id="problemas">
+  <div class="sec-head"><span class="no">06</span><h2>Problemas <em>crônicos</em></h2></div>
+  <p class="sec-intro">Consenso das fontes: mecânica robusta e barata de manter — o AP 1.6/1.8 é considerado robusto — mas projeto antigo com defeitos crônicos conhecidos, quase todos de vedação, ferrugem, elétrica e suspensão, não de motor “quebrar”. Ordenados pelos mais citados em cada geração.</p>
+
+  <h3 class="gen">G1 <span>1980–1994</span></h3>
+  <div class="grid2">
+    <div class="prob"><div class="sev"><span class="pill bad">O nº 1</span></div><h3>Ferrugem / corrosão</h3><p>Lataria sem galvanização; os pontos baixos da carroceria enferrujam — o defeito mais citado do quadrado.</p></div>
+    <div class="prob"><div class="sev"><span class="pill warn">Desgaste rápido</span></div><h3>Suspensão</h3><p>Amortecedores e suspensão se desgastam rápido, comprometendo o conforto.</p></div>
+    <div class="prob"><div class="sev"><span class="pill warn">Confira na compra</span></div><h3>Ignição e elétrica</h3><p>Falhas no sistema de ignição (partida difícil, desligamento repentino); chicote elétrico e conexões corroem e soltam.</p></div>
+    <div class="prob"><div class="sev"><span class="pill warn">Direção</span></div><h3>Folga no volante</h3><p>Folga no volante e dificuldade de alinhamento por desgaste de buchas e da caixa de direção.</p></div>
+    <div class="prob"><div class="sev"><span class="pill info">Não é defeito — é fraqueza</span></div><h3>Motor 1.3 a ar muito fraco</h3><p>Desempenho muito fraco: 30,3 segundos de 0 a 100 km/h no primeiro teste da Quatro Rodas. Não é defeito mecânico, mas é o motivo do apelido “Batedeira”/“Chaleira” e das vendas fracas no 1º ano.</p></div>
+  </div>
+
+  <h3 class="gen">G2 <span>1994–1999</span></h3>
+  <div class="grid2">
+    <div class="prob"><div class="sev"><span class="pill bad">Pode superaquecer</span></div><h3>Motor 1.0 e arrefecimento</h3><p>Relatos de superaquecimento e dificuldades no arrefecimento do motor 1.0 (AE Ford, depois AT); vazamentos no radiador e na bomba d’água, com risco de superaquecimento.</p></div>
+    <div class="prob"><div class="sev"><span class="pill warn">Desgaste precoce</span></div><h3>Caixa de direção</h3><p>Desgaste precoce da caixa de direção, com dificuldade para manobrar.</p></div>
+    <div class="prob"><div class="sev"><span class="pill warn">Elétrica e suspensão</span></div><h3>Vidros, luzes e buchas</h3><p>Vidros elétricos e luzes com falhas; buchas e molas da suspensão com desgaste e ruídos.</p></div>
+    <div class="prob"><div class="sev"><span class="pill ok">Ponto forte</span></div><h3>AP 1.6/1.8 robusto</h3><p>O AP 1.6/1.8 é considerado robusto; o ponto fraco é o acabamento e a elétrica, não o motor AP em si.</p></div>
+  </div>
+
+  <h3 class="gen">G3 <span>1999–2005</span></h3>
+  <div class="grid2">
+    <div class="prob"><div class="sev"><span class="pill bad">O nº 1</span></div><h3>Bobina de ignição (EA111)</h3><p>O “calcanhar de Aquiles”: queima sem aviso, o motor treme, perde cilindro e o consumo dispara; quase todo dono já trocou pelo menos uma.</p></div>
+    <div class="prob"><div class="sev"><span class="pill bad">Pode empenar o cabeçote</span></div><h3>Junta do cabeçote</h3><p>Sobretudo no 1.0 16V aspirado e no turbo: o superaquecimento queima a junta, mistura água com óleo e pode empenar o cabeçote.</p></div>
+    <div class="prob"><div class="sev"><span class="pill bad">Troca obrigatória</span></div><h3>Correia dentada (EA111 interferente)</h3><p>Se arrebentar, as válvulas batem nos pistões — troca obrigatória a cada 60.000 km.</p></div>
+    <div class="prob"><div class="sev"><span class="pill warn">Má fama</span></div><h3>1.0 16V e 1.0 Turbo</h3><p>Manutenção mais complicada, desempenho fraco em baixas rotações e revenda difícil. No Turbo: wastegate com folga, turbo com folga axial e mangueiras de pressão ressecadas.</p></div>
+    <div class="prob"><div class="sev"><span class="pill warn">Ferrugem</span></div><h3>Caixas de roda, soleiras, assoalho</h3><p>Ferrugem nas caixas de roda, soleiras, assoalho e bordas das portas (sem galvanização).</p></div>
+    <div class="prob"><div class="sev"><span class="pill warn">Outros</span></div><h3>Fechaduras, coxins e elétrica</h3><p>Fechaduras travando, coxins do motor ressecados e elétrica precária nas versões básicas. Regulador de pressão de combustível furado (AP): vilão comum do consumo alto no G3.</p></div>
+  </div>
+
+  <h3 class="gen">G4 <span>2005–2014</span></h3>
+  <div class="grid2">
+    <div class="prob"><div class="sev"><span class="pill info">Herança do G3</span></div><h3>Os mesmos crônicos do G3</h3><p>O G4 herda os problemas do G3 (AP robusto, mas bobina/ignição, suspensão e ferrugem seguem). É considerado o Gol “empobrecido” no acabamento, mas mecanicamente simples e barato de manter. Não foi encontrada lista própria e separada de crônicos do G4 nas fontes consultadas.</p></div>
+    <div class="prob"><div class="sev"><span class="pill warn">Pista, não confirmação</span></div><h3>Recall de airbag (Takata) citado para o Gol 2009</h3><p>O recall de airbag Takata é citado para o Gol 2009 (na verdade, o G4 convivia com o G5 em 2009). Tratar como pista, não como fonte primária — confirme pelo chassi.</p></div>
+  </div>
+
+  <h3 class="gen">G5 <span>2008–2012</span></h3>
+  <div class="grid2">
+    <div class="prob"><div class="sev"><span class="pill bad">O defeito mais famoso</span></div><h3>Motor 1.0 VHT (2009–2010): barulho de tucho, borra e consumo de óleo</h3><p>Barulho de tucho (“tec-tec” com o motor frio), borra de óleo e consumo de óleo. Causa: óleo de fábrica fora da especificação, que degradava com etanol. A VW fez campanha de serviço em 2009 (trocas de óleo gratuitas a cada 6 meses) e estendeu a garantia do motor de 3 para 4 anos (condicionada a revisões em concessionária).</p></div>
+    <div class="prob"><div class="sev"><span class="pill warn">Trancos</span></div><h3>Câmbio I-Motion</h3><p>Trancos nas trocas, demora para engatar e atuador hidráulico caro.</p></div>
+    <div class="prob"><div class="sev"><span class="pill warn">Vazamentos</span></div><h3>EA111 (1.0 e 1.6): arrefecimento</h3><p>Vazamento no arrefecimento (mangueiras, reservatório, junta do cabeçote), bobinas, velas e cabos de vela, bomba d’água e borra no cabeçote do 1.6.</p></div>
+    <div class="prob"><div class="sev"><span class="pill warn">Suspensão, freios e elétrica</span></div><h3>Bieleta, coxim, vidro e sensores</h3><p>Bieleta gasta (batida seca na frente), coxim do motor, vidro elétrico que trava, alternador e bateria com vida útil reduzida e sensores (rotação, TBI, oxigênio).</p></div>
+  </div>
+
+  <h3 class="gen">G6 <span>2012–2016</span></h3>
+  <div class="grid2">
+    <div class="prob"><div class="sev"><span class="pill bad">O ponto que mais assusta</span></div><h3>I-Motion</h3><p>Trancos, manutenção cara e falhas. Recomendação recorrente: preferir o manual.</p></div>
+    <div class="prob"><div class="sev"><span class="pill warn">Consumo de óleo</span></div><h3>Motor 1.0 (2008–2013, inclui fim do G5 e G6 inicial)</h3><p>Consumo de óleo no 1.0, atribuído ao projeto dos anéis do pistão.</p></div>
+    <div class="prob"><div class="sev"><span class="pill info">Correção</span></div><h3>O 3 cilindros NÃO é do G6</h3><p>O 1.0 3 cilindros só chega no G7; no G6 o 1.0 ainda é o EA111 4 cilindros. A vibração do 3 cilindros é assunto do G7/G8, abaixo.</p></div>
+    <div class="prob"><div class="sev"><span class="pill warn">Pista, não confirmação</span></div><h3>Recall de airbag no Gol 2016</h3><p>Citado em resumo de vídeo (Mestre Biela) — pista, não fonte primária. Confirme pelo chassi.</p></div>
+  </div>
+
+  <h3 class="gen">G7/G8 <span>2016–2022</span></h3>
+  <div class="grid2">
+    <div class="prob"><div class="sev"><span class="pill warn">A partir de 30–40 mil km</span></div><h3>Bobina de ignição</h3><p>Falha a partir de 30.000 a 40.000 km: falha de combustão, luz do motor acesa e perda de potência.</p></div>
+    <div class="prob"><div class="sev"><span class="pill info">Característica, não defeito</span></div><h3>Vibração do 1.0 3 cilindros em marcha lenta (com ar ligado)</h3><p>Característica do motor, não defeito — mas coxins deteriorados pioram a vibração.</p></div>
+    <div class="prob"><div class="sev"><span class="pill bad">Troca obrigatória</span></div><h3>Correia dentada do EA211</h3><p>Troca obrigatória a cada 60.000 km (o Trocando Marcha cita cerca de 60 mil km como referência e manda confirmar no manual; o VerificarAuto G7 diz 60.000 km “sem falta”).</p></div>
+    <div class="prob"><div class="sev"><span class="pill warn">Ruídos</span></div><h3>Painel e acabamento</h3><p>Rangidos e estalidos frequentes no painel e isolamento acústico fraco.</p></div>
+    <div class="prob"><div class="sev"><span class="pill ok">Ponto forte</span></div><h3>1.6 MSI + automático Aisin: sem problemas crônicos</h3><p>O conjunto 1.6 MSI com o automático Aisin de 6 marchas é considerado confiável e “sem problemas crônicos” pelas fontes consultadas.</p></div>
+  </div>
+</section>
+
+<!-- RECALLS -->
+<section id="recalls">
+  <div class="sec-head"><span class="no">07</span><h2><em>Recalls</em> para conferir</h2></div>
+  <p class="sec-intro">Antes de fechar qualquer Gol usado, confira o chassi no site da VW e na consulta pública da Senatran. Estes são os recalls e campanhas citados nas fontes da pesquisa.</p>
+  <div class="table-card"><table class="stack">
+    <thead><tr><th>Campanha</th><th>Ano / unidades</th><th>O que verificar</th></tr></thead>
+    <tbody>
+      <tr><td data-label="Campanha"><strong>Partida a frio no 1.0 (G5)</strong></td><td data-label="Ano">2009–2010 · 268.140 unidades</td><td data-label="Verificar">Atualização de software. Confirme se a unidade passou pela campanha.</td></tr>
+      <tr><td data-label="Campanha"><strong>Rolamento da roda traseira (G5)</strong></td><td data-label="Ano">2009–2010 · 193.620 unidades</td><td data-label="Verificar">Item de segurança: exija comprovação da troca.</td></tr>
+      <tr><td data-label="Campanha"><strong>Campanha de serviço do 1.0 VHT (G5)</strong></td><td data-label="Ano">2009</td><td data-label="Verificar">Trocas de óleo gratuitas a cada 6 meses e garantia do motor estendida de 3 para 4 anos (condicionada a revisões em concessionária).</td></tr>
+      <tr><td data-label="Campanha"><strong>Polia do motor (G7/G8)</strong></td><td data-label="Ano">2021 · unidades fabricadas de 07/04/2021 a 23/07/2021</td><td data-label="Verificar">Troca da polia do motor (VW + Procon). Confirme pelo chassi.</td></tr>
+      <tr><td data-label="Campanha"><strong>Airbag Takata — citado para o Gol 2009</strong></td><td data-label="Ano">2009 (G4/G5)</td><td data-label="Verificar">Pista citada em resumo de vídeo, não fonte primária. Confirme pelo chassi.</td></tr>
+      <tr><td data-label="Campanha"><strong>Airbag — Gol 2016</strong></td><td data-label="Ano">2016 (G6/G7)</td><td data-label="Verificar">Pista citada em resumo de vídeo, não fonte primária. Confirme pelo chassi.</td></tr>
+    </tbody>
+  </table></div>
+  <div class="callout yellow"><b>Confirme sempre pelo chassi.</b> Os recalls de airbag citados acima aparecem em resumos de vídeo (Mestre Biela) e não foram confirmados em fonte primária nesta pesquisa. A lista oficial deve ser conferida no site da Volkswagen e na consulta pública da Senatran antes da compra.</div>
+</section>
+
+<!-- PORTAS -->
+<section id="portas">
+  <div class="sec-head"><span class="no">08</span><h2>Contagem de <em>portas</em>, sem confusão</h2></div>
+  <p class="sec-intro">No Brasil, “3 portas” = 2 laterais + tampa traseira; “5 portas” = 4 laterais + tampa traseira. O Gol hatch nunca teve “4 portas” no sentido de sedã — quando as fontes dizem “4 portas”, querem dizer 4 laterais (= 5 portas contando a tampa). E “2 portas” = 2 laterais (= 3 portas contando a tampa).</p>
+  <div class="table-card"><table class="stack">
+    <thead><tr><th>Geração</th><th>Carrocerias</th><th>Detalhe</th></tr></thead>
+    <tbody>
+      <tr><td data-label="Geração"><strong>G1 (1980–1994)</strong></td><td data-label="Carrocerias">Só 3 portas</td><td data-label="Detalhe">2 laterais + tampa, do começo ao fim.</td></tr>
+      <tr><td data-label="Geração"><strong>G2 (1994–1999)</strong></td><td data-label="Carrocerias">3 portas no lançamento; 5 portas a partir do modelo 1998</td><td data-label="Detalhe">Opcionais nas versões Mi/Mi Plus/CL 1.6 Mi/CL 1.8 Mi e de série a partir da GL 1.6 Mi; a GLS 2.0 Mi era só 4 laterais. Divergência: a Wikipedia EN diz que a versão de 5 portas foi adicionada em 1997; a Wikipedia PT diz “já como modelo 1998”. Este guia usa: modelo 1998 (apresentada no fim de 1997).</td></tr>
+      <tr><td data-label="Geração"><strong>G3 (1999–2005)</strong></td><td data-label="Carrocerias">2 e 4 portas laterais</td><td data-label="Detalhe">O 3-portas some do G3; o G2 antigo segue como entrada “Special”.</td></tr>
+      <tr><td data-label="Geração"><strong>G4 (2005–2014)</strong></td><td data-label="Carrocerias">3 e 5 portas</td><td data-label="Detalhe">O G4 de entrada era vendido nas duas carrocerias.</td></tr>
+      <tr><td data-label="Geração"><strong>G5 (2008–2012)</strong></td><td data-label="Carrocerias">Só 5 portas no lançamento</td><td data-label="Detalhe">A VW não fez 3-portas no G5. O 5-portas (4 laterais) já existia desde o G2 (modelo 1998); o que o G5 inaugurou foi o fim do 3-portas na linha nova.</td></tr>
+      <tr><td data-label="Geração"><strong>G6 (2012–2016)</strong></td><td data-label="Carrocerias">3 e 5 portas</td><td data-label="Detalhe">O 3-portas volta em outubro/novembro de 2012 (Trendline de entrada, já com o facelift da linha 2013), após 4 anos de hiato.</td></tr>
+      <tr><td data-label="Geração"><strong>G7/G8 (2016–2022)</strong></td><td data-label="Carrocerias">3 e 5 portas até 2018; só 5 portas a partir do facelift de 2018</td><td data-label="Detalhe">A partir da linha 2019 (“G8”), o 3-portas é descontinuado — só 5 portas até o fim.</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<!-- VEREDITO -->
+<section id="veredito">
+  <div class="sec-head"><span class="no">09</span><h2>Veredito: qual <em>comprar</em>?</h2></div>
+  <p class="sec-intro">A recomendação abaixo é a leitura direta dos dados desta página — consumo real do Inmetro, problemas crônicos por geração e confiabilidade relatada nas fontes. Não é preço de tabela: é o que as fontes dizem que vale a pena.</p>
+  <div class="verdict">
+    <div class="card good"><h3>✅ Vale a pena</h3><ul>
+      <li><strong>G7/G8 1.6 MSI automático (2018–2021)</strong>: o conjunto 1.6 MSI + automático Aisin de 6 marchas é considerado confiável e “sem problemas crônicos” pelas fontes — o Gol automático de verdade, sem o I-Motion. Inmetro 11,1 na cidade e 13,6 na estrada (gasolina).</li>
+      <li><strong>G7/G8 1.0 12V 3 cilindros (2016–2022)</strong>: o Gol mais econômico da história — Inmetro cerca de 13 na cidade e 14–15 na estrada (gasolina). Só lembre que a vibração em marcha lenta com o ar ligado é característica do motor e que a correia dentada do EA211 exige troca a cada 60.000 km.</li>
+      <li><strong>G5/G6 1.6 manual (2008–2016)</strong>: o 1.6 VHT de 101/104 cv é simples e conhecido, com Inmetro de 10,4 na cidade e 13,7 na estrada (gasolina, 2012). Prefira o manual — fuja do I-Motion.</li>
+      <li><strong>G3 GTI 2.0 16V (1999–2000)</strong>: para colecionador — o Gol mais potente já feito, 153 cv e 209 km/h de máxima. Compre sabendo que bebe (7,0–8,0 km/l na cidade, segundo relatos) e que a manutenção do 16V é mais cara.</li>
+      <li>Qualquer Gol com <strong>histórico de revisões</strong>, correia dentada trocada no prazo, bobinas em dia e sem ferrugem em caixas de roda, soleiras e assoalho.</li>
+    </ul></div>
+    <div class="card bad"><h3>⛔ Pense duas vezes</h3><ul>
+      <li><strong>G5 1.0 VHT 2009–2010 sem histórico de campanha</strong>: barulho de tucho, borra e consumo de óleo — só compre com comprovação da campanha de serviço de 2009 e das trocas de óleo.</li>
+      <li><strong>Qualquer Gol com I-Motion sem histórico</strong>: trancos, demora para engatar e atuador hidráulico caro. A recomendação recorrente das fontes é preferir o manual.</li>
+      <li><strong>G3 1.0 16V e 1.0 Turbo</strong>: má fama por manutenção complicada, desempenho fraco em baixas rotações e revenda difícil — e, no Turbo, wastegate e turbo com folga.</li>
+      <li><strong>G1 e G2 como carro de uso diário</strong>: ferrugem (lataria sem galvanização) e elétrica envelhecida. Como clássico, vale — como único carro, pense bem.</li>
+      <li><strong>Gol 1000 e 1.0 antigos achando que são econômicos “de fábrica”</strong>: na rua, o 1.0 antigo faz 7,5–10 km/l na cidade — o número de 14,1/18,6 da ficha VW do G5 1.0 é inflado; o Inmetro é 10,8/14,1.</li>
+      <li>Unidade com <strong>bobina queimada, junta do cabeçote com sintoma de superaquecimento ou correia dentada vencida</strong> (EA111 e EA211: troca a cada 60.000 km — se arrebentar, as válvulas batem nos pistões).</li>
+    </ul></div>
+  </div>
+
+  <div class="final" style="margin-top:16px">
+    <div class="kicker">23 de dezembro de 2022 · Fim de produção · Taubaté (SP)</div>
+    <div class="big">42 anos, 27 anos líder,<br>mais de 8,5 milhões de unidades</div>
+    <p>O Gol se despediu do jeito que viveu: como o carro do Brasil. Nasceu para substituir o Fusca, virou o primeiro flex do país, foi o carro mais vendido por 27 anos seguidos e, mesmo depois de sair de linha, seguiu como o usado mais vendido do Brasil em 2025, com 814.348 unidades. O Polo Track ficou com o lugar dele na fábrica — mas o lugar dele na rua, nenhum sucessor ocupou até hoje.</p>
+    <div><span class="price">Última versão · Gol Last Edition 1.0 · R$ 95.990 · 1.000 unidades</span></div>
+  </div>
+</section>
+
+</main>
+
+<footer><div class="wrap">
+  <b>Garagem A</b> — Guia Volkswagen Gol (Brasil, 1980–2022). Somente o hatch Gol: Voyage, Parati e Saveiro, derivados da mesma família, não entram neste guia. Potências, torques, volumes, preços e vendas conforme as fontes citadas na pesquisa do canal (Wikipedia PT/EN, WebMotors, Mobiauto, AutoPapo, FlatOut, Quatro Rodas, Trocando Marcha, VerificarAuto, Autoo, AutoData, Fenauto e outras). Consumo apresentado como valores divulgados por versão: para os valores oficiais em km/l, confirme sempre a etiqueta Inmetro do ano/modelo exato. O que não foi confirmado na pesquisa está marcado no texto — entre eles o porta-malas e o tanque do G1, as fichas próprias de porta-malas e entre-eixos do G2 e do G4, os torques de várias versões do G1/G2, os números Inmetro de G1/G2/G3 (o PBEV não existia nessas épocas), a lista própria de crônicos do G4, o consumo Inmetro do G6 1.0 ano a ano e a cor exata da Last Edition (vermelho Sunset, segundo a maioria das fontes; uma fonte diz “Cinza Sunset”).
+</div></footer>
+
+</body>
+</html>
